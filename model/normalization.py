@@ -17,6 +17,4 @@ class Solution:
         var = np.var(x)
         x_hat = (x - mean) / np.sqrt(var + esp)
 
-        out = gamma * x_hat + beta
-
-        return np.round(out, 5)
+        return np.round(gamma * x_hat + beta, 5)
