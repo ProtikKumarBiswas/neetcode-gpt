@@ -11,7 +11,6 @@ class Solution:
         # Apply affine transform: y = gamma * x_hat + beta
         # Return (y, running_mean, running_var), all rounded to 4 decimals as lists
 
-        esp = 1e-5
         x = np.array(x)
         gamma = np.array(gamma)
         beta = np.array(beta)
@@ -24,13 +23,12 @@ class Solution:
         if training:
             running_mean = (1 - momentum) * running_mean + momentum * mean_b
             running_var = (1 - momentum) * running_var + momentum * var_b
-            x_hat = (x - mean_b) / np.sqrt(var_b + esp)
+            x_hat = (x - mean_b) / np.sqrt(var_b + eps)
         else:
-            x_hat = (x - running_mean) / np.sqrt(running_var + esp)
+            x_hat = (x - running_mean) / np.sqrt(running_var + eps)
 
         y = gamma * x_hat + beta
 
-        return y.round(4), running_mean.round(4), running_var.round(4)
+        format_return = lambda args, n: tuple(i.round(n).tolist() for i in args)
 
-        
-
+        return format_return((y, running_mean, running_var), 4)
