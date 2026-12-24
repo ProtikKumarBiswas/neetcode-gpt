@@ -20,6 +20,7 @@ class Solution:
 
         for i in range(epochs):
             y_hat = self.forward(X, w, b)
+            L = self.mse(y_hat, y, n)
             w, b = self.backward(X, y, y_hat, w, b, n, lr)
         return w.round(5), b.round(5)
 
