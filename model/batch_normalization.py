@@ -23,7 +23,9 @@ class Solution:
         if training:
             running_mean = (1 - momentum) * running_mean + momentum * mean_b
             running_var = (1 - momentum) * running_var + momentum * var_b
+
             x_hat = (x - mean_b) / np.sqrt(var_b + eps)
+        
         else:
             x_hat = (x - running_mean) / np.sqrt(running_var + eps)
 
