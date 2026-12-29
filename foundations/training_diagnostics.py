@@ -67,6 +67,7 @@ class Solution:
 
         check_g_condition = lambda stat_list, key, value: any(stats[key] > value for stats in stat_list)
         check_l_condition = lambda stat_list, key, value: any(stats[key] < value for stats in stat_list)
+        
         if check_g_condition(activation_stats, "dead_fraction", 0.5):
             return "dead_neurons"
         elif check_g_condition(gradient_stats, "norm", 1000) or check_g_condition(activation_stats, "std", 10.0):
