@@ -8,11 +8,11 @@ class Solution(nn.Module):
         torch.manual_seed(0)
         # Architecture: Linear(784, 512) -> ReLU -> Dropout(0.2) -> Linear(512, 10) -> Sigmoid
         self.model = nn.Sequential()
-        self.model.add_module("l1", nn.Linear(784, 512))
-        self.model.add_module("r1", nn.ReLU())
-        self.model.add_module("d1", nn.Dropout(0.2))
-        self.model.add_module("l2", nn.Linear(512, 10))
-        self.model.add_module("sig", nn.Sigmoid())
+        self.model.add_module("linear1", nn.Linear(784, 512))
+        self.model.add_module("relu", nn.ReLU())
+        self.model.add_module("dropout", nn.Dropout(0.2))
+        self.model.add_module("linear2", nn.Linear(512, 10))
+        self.model.add_module("sigmoid", nn.Sigmoid())
 
     def forward(self, images: TensorType[float]) -> TensorType[float]:
         torch.manual_seed(0)
