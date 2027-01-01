@@ -32,11 +32,11 @@ class SingleHeadAttention(nn.Module):
         mask = torch.tril(torch.ones(seq_len, seq_len))
 
         # Masked Attention Scores
-        masked_scores = attention_scores.masked_fill(mask == 0, float('-inf'))
+        attention_scores = attention_scores.masked_fill(mask == 0, float('-inf'))
 
-        norm_scores = torch.softmax(masked_scores, dim=2)
+        attention_scores = torch.softmax(attention_scores, dim=2)
 
-        return (norm_scores @ V).round(decimals=4)
+        return (attention_scores @ V).round(decimals=4)
 
 
 
