@@ -30,8 +30,8 @@ class SingleHeadAttention(nn.Module):
         # Lower-trangular matrix
         seq_len = embedded.shape[1]
         mask = torch.tril(torch.ones(seq_len, seq_len))
-        
-        # Masked Attention Scores
+
+        # Masked attention scores
         masked_scores = attention_scores.masked_fill(mask == 0, float('-inf'))
 
         norm_scores = torch.softmax(masked_scores, dim=2)
