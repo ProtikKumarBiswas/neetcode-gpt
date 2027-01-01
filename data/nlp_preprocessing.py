@@ -9,11 +9,9 @@ class Solution:
         # 2. Encode each sentence by replacing words with their IDs
         # 3. Combine positive + negative into one list of tensors
         # 4. Pad shorter sequences with 0s using nn.utils.rnn.pad_sequence(tensors, batch_first=True)
-        vocab = positive + negative
-        vocab = " ".join(vocab)
-        vocab = set(vocab.split(" "))
-        vocab = sorted(vocab)
-        vocab_rank = {v: i+1 for i,v in enumerate(vocab)}
+        all_sentences = positive + negative
+        vocab = set(" ".join(all_sentences).split(" "))
+        vocab_rank = {v: i+1 for i,v in enumerate(sorted(vocab))}
 
         tokenize = lambda sent: torch.tensor([vocab_rank[token] for token in sent.split()], dtype=torch.float)
         
