@@ -6,7 +6,10 @@ class Solution:
         # - stoi maps each unique character to a unique integer (sorted alphabetically)
         # - itos is the reverse mapping (integer to character)
         sorted_tokens = sorted(set(text))
-        return dict(zip(sorted_tokens, range(len(sorted_tokens)))), dict(enumerate(sorted_tokens))
+        return (
+            dict(zip(sorted_tokens, range(len(sorted_tokens)))),
+            dict(enumerate(sorted_tokens))
+        )
         
 
     def encode(self, text: str, stoi: Dict[str, int]) -> List[int]:
