@@ -23,7 +23,6 @@ class Solution:
                     counts[(chars[i], chars[i+1])] = 1
             
             # find the most frequent pair
-            # print(counts, sorted(counts.keys()))
             sorted_pairs = sorted(counts.keys())
             max_ = 0
             to_merge = None
@@ -47,7 +46,7 @@ class Solution:
             
             # record the merge
             pairs.append(to_merge)
-            chars = new_chars.copy()
+            chars = new_chars
         return pairs
 
 
