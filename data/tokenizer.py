@@ -10,7 +10,7 @@ class Solution:
         #    c. Merge all non-overlapping occurrences left to right
         #    d. Record the merge as [token_a, token_b]
         # 3. Return the list of merges performed
-        tokens = list(corpus)
+        tokens = [token for token in corpus]
         pairs = []
 
         for _ in range(num_merges):
