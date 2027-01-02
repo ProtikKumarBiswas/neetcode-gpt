@@ -10,17 +10,17 @@ class Solution:
         #    c. Merge all non-overlapping occurrences left to right
         #    d. Record the merge as [token_a, token_b]
         # 3. Return the list of merges performed
-        chars = [char for char in corpus]
+        tokens = list(corpus)
         pairs = []
 
-        for merge in range(1, num_merges+1):
+        for _ in range(num_merges):
             counts = dict()
             # count frequency of all adjacent teken pairs
-            for i in range(len(chars)-1):
-                if (chars[i], chars[i+1]) in counts:
-                    counts[(chars[i], chars[i+1])] += 1
+            for i in range(len(tokens)-1):
+                if (tokens[i], tokens[i+1]) in counts:
+                    counts[(tokens[i], tokens[i+1])] += 1
                 else:
-                    counts[(chars[i], chars[i+1])] = 1
+                    counts[(tokens[i], tokens[i+1])] = 1
             
             # find the most frequent pair
             sorted_pairs = sorted(counts.keys())
@@ -32,21 +32,21 @@ class Solution:
                     max_ = counts[token_pair]
             
             # merge all non-overlapping occurences left to right
-            new_chars = []
+            new_tokens = []
             to_skip = 0
-            for i in range(len(chars)):
+            for i in range(len(tokens)):
                 if to_skip:
                     to_skip = 0
-                elif chars[i] == to_merge[0] and chars[i+1] == to_merge[1]:
-                    new_chars.append("".join(to_merge))
+                elif tokens[i] == to_merge[0] and tokens[i+1] == to_merge[1]:
+                    new_tokens.append("".join(to_merge))
                     i+=1
                     to_skip = 1
                 else:
-                    new_chars.append(chars[i])
+                    new_tokens.append(tokens[i])
             
             # record the merge
             pairs.append(to_merge)
-            chars = new_chars
+            tokens = new_tokens
         return pairs
 
 
